@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Hamza E-Commerce | Shop Smart • Shop Better</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Plus Jakarta Sans & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            luxury: ['Cinzel', 'serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#09090B',
+              900: '#121215',
+              850: '#16161A',
+              800: '#18181B',
+            },
+            gold: {
+              300: '#FDE68A',
+              400: '#FBBF24',
+              500: '#D4AF37',
+              600: '#B48A1E',
+              700: '#8C670E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Luxury Black & Gold Custom Scrollbars & Effects */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #3f3314; border-radius: 9999px; border: 1px solid #D4AF37; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 50%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #F59E0B 0%, #D4AF37 55%, #B48A1E 100%);
+    }
+    .gold-gradient-bg:hover {
+      background: linear-gradient(135deg, #FBBF24 0%, #E5C158 55%, #C99A26 100%);
+    }
+    .gold-glow {
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.22);
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[#09090B] text-zinc-100 font-sans antialiased flex flex-col min-h-screen selection:bg-amber-500 selection:text-black">
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER (Replaces alert() cleanly)               -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed top-5 right-5 z-[110] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- STOREFRONT VIEW (LUXURY BLACK & GOLD THEME)                           -->
+  <!-- ===================================================================== -->
+  <div id="storefront-view" class="flex-1 flex flex-col">
+
+    <!-- Top Luxury Announcement Bar -->
+    <div class="bg-gradient-to-r from-black via-[#1c1608] to-black border-b border-amber-500/25 text-amber-200 text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+      <span>✨ <strong class="text-amber-400">MUHAMMAD HAMZA E-COMMERCE</strong> — SHOP SMART • SHOP BETTER | Free Cash on Delivery Nationwide!</span>
+    </div>
+
+    <!-- Main Sticky Black & Gold Navbar -->
+    <header class="sticky top-0 z-40 bg-[#09090B]/95 backdrop-blur-md border-b border-amber-500/25 shadow-lg shadow-black/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-22 py-3 flex items-center justify-between gap-4">
+        <!-- Brand Logo + Title -->
+        <a href="#top" onclick="resetFilters()" class="flex items-center gap-3 group shrink-0">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 bg-gradient-to-tr from-amber-600 via-amber-300 to-amber-500 shadow-md shadow-amber-500/20 group-hover:scale-105 transition">
+            <img
+              src="937150742_122101013127568702_8798561428577319241_n.jpg"
+              onerror="this.src='https://placehold.co/200x200/09090B/D4AF37?text=MH'"
+              alt="Muhammad Hamza E-Commerce Logo"
+              class="w-full h-full object-cover rounded-full bg-black"
+            />
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-base sm:text-xl tracking-tight text-white block leading-tight">
+              Muhammad <span class="gold-gradient-text">Hamza</span>
+            </span>
+            <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-amber-400/90 font-semibold block">
+              E-Commerce • Shop Smart
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Search Bar -->
+        <div class="hidden md:flex flex-1 max-w-lg relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-amber-400/70 text-sm"></i>
+          <input
+            type="text"
+            id="search-input-desktop"
+            oninput="handleSearch(this.value)"
+            placeholder="Search luxury watches, electronics, perfumes, fashion..."
+            class="w-full pl-11 pr-4 py-2.5 bg-[#121215] hover:bg-[#18181B] focus:bg-[#18181B] border border-amber-500/25 focus:border-amber-400 rounded-full text-sm text-white placeholder-zinc-500 outline-none transition"
+          />
+        </div>
+
+        <!-- Right Action Buttons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openTrackOrderModal()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-amber-200 bg-[#121215] hover:bg-amber-500/15 border border-amber-500/25 transition cursor-pointer">
+            <i class="fa-solid fa-box-open text-amber-400"></i>
+            <span class="hidden sm:inline">My Orders</span>
+            <span class="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold" id="nav-order-count">0</span>
+          </button>
+
+          <!-- Cart Trigger -->
+          <button onclick="toggleCartDrawer(true)" class="relative inline-flex items-center gap-2.5 gold-gradient-bg text-black px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold shadow-md shadow-amber-500/20 transition active:scale-95 cursor-pointer">
+            <i class="fa-solid fa-bag-shopping text-sm sm:text-base"></i>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cart-badge" class="bg-black text-amber-400 border border-amber-400/40 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="md:hidden px-4 pb-3">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-400/70 text-sm"></i>
+          <input
+            type="text"
+            id="search-input-mobile"
+            oninput="handleSearch(this.value)"
+            placeholder="Search products..."
+            class="w-full pl-10 pr-4 py-2 bg-[#121215] border border-amber-500/25 focus:border-amber-400 rounded-full text-sm text-white placeholder-zinc-500 outline-none transition"
+          />
+        </div>
+      </div>
+    </header>
+
+    <!-- Luxury Hero Section -->
+    <section id="top" class="relative overflow-hidden bg-[#09090B] border-b border-amber-500/20">
+      <!-- Ambient Radial Gold Glow -->
+      <div class="absolute -top-24 right-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 left-10 w-80 h-80 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/35 text-amber-300 text-xs font-bold tracking-widest uppercase">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            SHOP SMART • SHOP BETTER
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-white">
+            Muhammad Hamza <br/>
+            <span class="gold-gradient-text">Luxury E-Commerce</span>
+          </h1>
+
+          <p class="text-zinc-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Discover curated timepieces, premium fragrances, flagship electronics, and designer fashion. Click <strong class="text-amber-300">Add to Cart</strong> on any item to enter your delivery details for instant dispatch!
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#catalog" class="px-7 py-3.5 rounded-full gold-gradient-bg text-black font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
+              <span>Explore Collection</span>
+              <i class="fa-solid fa-arrow-down"></i>
+            </a>
+            <button onclick="filterByDiscounted()" class="px-6 py-3.5 rounded-full bg-[#121215] hover:bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-sm sm:text-base transition cursor-pointer">
+              🔥 Exclusive Gold Deals
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Brand Emblem Showcase -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative rounded-3xl border border-amber-500/35 bg-gradient-to-b from-[#18181B] to-[#09090B] p-6 sm:p-8 gold-glow max-w-md w-full text-center">
+            <div class="w-44 h-44 sm:w-56 sm:h-56 mx-auto rounded-full p-1 bg-gradient-to-tr from-amber-600 via-amber-200 to-amber-500 shadow-2xl shadow-amber-500/30">
+              <img
+                src="937150742_122101013127568702_8798561428577319241_n.jpg"
+                onerror="this.src='https://placehold.co/400x400/09090B/D4AF37?text=Muhammad+Hamza'"
+                alt="Muhammad Hamza E-Commerce Official Emblem"
+                class="w-full h-full object-cover rounded-full bg-black"
+              />
+            </div>
+            <div class="mt-5 pt-4 border-t border-amber-500/20">
+              <p class="font-luxury text-amber-400 font-bold text-sm tracking-widest uppercase">Official Flagship Store</p>
+              <p class="text-xs text-zinc-400 mt-1">100% Verified Quality • Instant COD Order Processing</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Features Strip -->
+    <section class="bg-[#121215] border-b border-amber-500/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 text-lg">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-white">Fast Nationwide Delivery</h4>
+            <p class="text-xs text-zinc-400">2-4 business days across Pakistan</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 text-lg">
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-white">Cash on Delivery</h4>
+            <p class="text-xs text-zinc-400">Pay safely at your doorstep</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 text-lg">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-white">Premium Selection</h4>
+            <p class="text-xs text-zinc-400">Handpicked luxury & tech gear</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 text-lg">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-white">Direct Order Confirm</h4>
+            <p class="text-xs text-zinc-400">Instant verification by our team</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Product Catalog Section -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-1 w-full">
+      <!-- Section Header & Sort -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Curated Showcase</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-0.5">Featured Store Products</h2>
+          <p class="text-zinc-400 text-sm mt-1">Showing <span id="visible-count" class="font-bold text-amber-300">0</span> luxury items</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label for="sort-select" class="text-xs font-bold uppercase tracking-wider text-zinc-400">Sort by:</label>
+          <select id="sort-select" onchange="handleSort(this.value)" class="bg-[#121215] border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-sm font-medium text-amber-200 outline-none focus:border-amber-400">
+            <option value="featured">Featured First</option>
+            <option value="discount">Biggest Discount %</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dynamic Category Filter Pills -->
+      <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pb-4 mb-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Responsive Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Product cards injected via JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden text-center py-16 bg-[#121215] rounded-3xl border border-amber-500/20">
+        <div class="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto text-2xl mb-4">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white">No matching products found</h3>
+        <p class="text-zinc-400 text-sm mt-1 mb-5">Try clearing your search term or selecting a different category.</p>
+        <button onclick="resetFilters()" class="px-6 py-2.5 rounded-full gold-gradient-bg text-black text-sm font-extrabold transition cursor-pointer">
+          Show All Products
+        </button>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- STOREFRONT FOOTER (With Admin Panel Link on the Very Last Line)     -->
+    <!-- =================================================================== -->
+    <footer class="bg-[#050507] text-zinc-400 border-t border-amber-500/25 mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <img
+              src="937150742_122101013127568702_8798561428577319241_n.jpg"
+              onerror="this.src='https://placehold.co/150x150/09090B/D4AF37?text=MH'"
+              alt="Muhammad Hamza Logo"
+              class="w-14 h-14 rounded-full object-cover border-2 border-amber-400/70 bg-black"
+            />
+            <div>
+              <span class="font-display font-extrabold text-xl text-white block">Muhammad <span class="text-amber-400">Hamza</span> E-Commerce</span>
+              <span class="text-xs tracking-widest uppercase text-amber-400/80 font-semibold">Shop Smart • Shop Better</span>
+            </div>
+          </div>
+          <p class="text-sm text-zinc-400 max-w-md leading-relaxed">
+            Your premier destination for luxury watches, signature fragrances, modern gadgets, and fashion essentials. Quality guaranteed with fast nationwide Cash on Delivery.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="#top" class="w-9 h-9 rounded-full bg-[#121215] border border-amber-500/30 hover:bg-amber-500 hover:text-black text-amber-400 flex items-center justify-center transition"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+            <a href="#top" class="w-9 h-9 rounded-full bg-[#121215] border border-amber-500/30 hover:bg-amber-500 hover:text-black text-amber-400 flex items-center justify-center transition"><i class="fa-brands fa-instagram text-sm"></i></a>
+            <a href="#top" class="w-9 h-9 rounded-full bg-[#121215] border border-amber-500/30 hover:bg-amber-500 hover:text-black text-amber-400 flex items-center justify-center transition"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-amber-400 font-bold text-sm uppercase tracking-wider mb-4">Quick Navigation</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#catalog" onclick="resetFilters()" class="hover:text-amber-300 transition">All Products</a></li>
+            <li><a href="#catalog" onclick="filterByDiscounted()" class="hover:text-amber-300 transition">Gold Discounts</a></li>
+            <li><button onclick="openTrackOrderModal()" class="hover:text-amber-300 transition cursor-pointer">Track My Orders</button></li>
+            <li><button onclick="toggleCartDrawer(true)" class="hover:text-amber-300 transition cursor-pointer">Shopping Bag</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-amber-400 font-bold text-sm uppercase tracking-wider mb-4">Store Support</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-amber-400"></i> Nationwide Delivery Across Pakistan</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-amber-400"></i> Mon - Sat: 10 AM – 10 PM</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-amber-400"></i> support@muhammadhamza.pk</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- VERY LAST LINE OF FOOTER: Copyright + Discreet "Admin Panel" Trigger -->
+      <div class="border-t border-amber-500/20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+          <p>© 2026 Muhammad Hamza E-Commerce — Shop Smart • Shop Better. All Rights Reserved.</p>
+          <div class="flex items-center gap-4">
+            <span>Privacy Policy</span>
+            <span>•</span>
+            <span>Terms of Service</span>
+            <span>•</span>
+            <!-- Requested Admin Panel link in the last line -->
+            <button
+              id="footer-admin-trigger"
+              onclick="openAdminLoginModal()"
+              class="text-amber-400/90 hover:text-amber-300 font-bold underline underline-offset-4 transition cursor-pointer flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-lock text-[10px]"></i>
+              <span>Admin Panel</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN PANEL FULL DASHBOARD (BLACK & GOLD — Authenticated as Hamza)    -->
+  <!-- ===================================================================== -->
+  <div id="admin-dashboard-view" class="hidden min-h-screen bg-[#09090B] text-zinc-100 flex-col">
+    <!-- Admin Top Header -->
+    <header class="bg-[#050507] text-white border-b border-amber-500/30 sticky top-0 z-40 shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img
+            src="937150742_122101013127568702_8798561428577319241_n.jpg"
+            onerror="this.src='https://placehold.co/120x120/09090B/D4AF37?text=MH'"
+            alt="Logo"
+            class="w-11 h-11 rounded-full object-cover border border-amber-400 bg-black"
+          />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-base sm:text-lg text-white">Hamza <span class="text-amber-400">Admin Panel</span></span>
+              <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">Live Control</span>
+            </div>
+            <p class="text-[11px] text-zinc-400">Logged in as <span class="text-amber-300 font-semibold">Hamza</span> • Manage Active Orders & Products</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="exitAdminToStore()" class="px-3.5 py-2 rounded-xl bg-[#18181B] hover:bg-amber-500/15 border border-amber-500/30 text-amber-200 text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-store text-amber-400"></i>
+            <span>View Storefront</span>
+          </button>
+          <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/40 text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+      <!-- KPI Stat Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-[#121215] p-5 rounded-2xl border border-amber-500/25 shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Active Submissions</span>
+            <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-bell"></i></div>
+          </div>
+          <p id="stat-active-total" class="text-2xl sm:text-3xl font-display font-extrabold text-white mt-2">0</p>
+        </div>
+
+        <div class="bg-[#121215] p-5 rounded-2xl border border-amber-500/25 shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Pending Review</span>
+            <div class="w-9 h-9 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-hourglass-half"></i></div>
+          </div>
+          <p id="stat-active-pending" class="text-2xl sm:text-3xl font-display font-extrabold text-amber-400 mt-2">0</p>
+        </div>
+
+        <div class="bg-[#121215] p-5 rounded-2xl border border-emerald-500/25 shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Confirmed (✓)</span>
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-check-double"></i></div>
+          </div>
+          <p id="stat-active-confirmed" class="text-2xl sm:text-3xl font-display font-extrabold text-emerald-400 mt-2">0</p>
+        </div>
+
+        <div class="bg-[#121215] p-5 rounded-2xl border border-rose-500/25 shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Crossed / Cancelled (✕)</span>
+            <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></div>
+          </div>
+          <p id="stat-active-crossed" class="text-2xl sm:text-3xl font-display font-extrabold text-rose-400 mt-2">0</p>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="flex flex-wrap items-center gap-3 border-b border-amber-500/20 pb-4">
+        <button
+          id="tab-btn-orders"
+          onclick="switchAdminTab('orders')"
+          class="px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer gold-gradient-bg text-black shadow-md"
+        >
+          <i class="fa-solid fa-clipboard-check"></i>
+          <span>Active Products & Orders (Confirm / Cross)</span>
+          <span id="tab-badge-pending" class="px-2 py-0.5 rounded-full bg-black text-amber-400 text-xs font-extrabold">0</span>
+        </button>
+
+        <button
+          id="tab-btn-products"
+          onclick="switchAdminTab('products')"
+          class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer bg-[#121215] text-zinc-300 hover:text-amber-300 border border-amber-500/25"
+        >
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <span>Manage Store Products (<span id="tab-badge-products">0</span>)</span>
+        </button>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: ACTIVE PRODUCTS / CUSTOMER SUBMISSIONS (CONFIRM OR CROSS)  -->
+      <!-- ================================================================= -->
+      <section id="admin-tab-orders" class="space-y-6">
+        <div class="bg-[#121215] rounded-3xl border border-amber-500/25 p-6 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 class="font-display text-xl font-extrabold text-white">Active Customer Cart & Order Submissions</h2>
+              <p class="text-xs text-zinc-400 mt-0.5">Every product added to cart with customer Name, Phone & Address appears here. Click <strong class="text-emerald-400">Confirm (✓)</strong> or <strong class="text-rose-400">Cross (✕)</strong>.</p>
+            </div>
+
+            <!-- Filter Status Buttons -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="setOrderFilter('All')" id="filter-ord-All" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-black cursor-pointer">All</button>
+              <button onclick="setOrderFilter('Pending')" id="filter-ord-Pending" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#18181B] text-zinc-300 border border-amber-500/20 cursor-pointer">Pending</button>
+              <button onclick="setOrderFilter('Confirmed')" id="filter-ord-Confirmed" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#18181B] text-zinc-300 border border-amber-500/20 cursor-pointer">Confirmed (✓)</button>
+              <button onclick="setOrderFilter('Crossed')" id="filter-ord-Crossed" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#18181B] text-zinc-300 border border-amber-500/20 cursor-pointer">Crossed (✕)</button>
+            </div>
+          </div>
+
+          <!-- Active Submissions List -->
+          <div id="admin-active-orders-list" class="space-y-4">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: MANAGE PRODUCTS (ADD / EDIT / DELETE)                      -->
+      <!-- ================================================================= -->
+      <section id="admin-tab-products" class="hidden grid lg:grid-cols-12 gap-8 items-start">
+        <!-- ADD / EDIT PRODUCT FORM -->
+        <div class="lg:col-span-5 bg-[#121215] rounded-3xl border border-amber-500/25 shadow-xl p-6 sm:p-7">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 id="admin-form-title" class="font-display text-xl font-extrabold text-white">Add New Product</h2>
+              <p class="text-xs text-zinc-400 mt-0.5">Upload photo, set price, discount & category</p>
+            </div>
+            <button id="cancel-edit-btn" onclick="resetAdminForm()" class="hidden text-xs font-bold text-rose-400 hover:underline cursor-pointer">
+              Cancel Edit
+            </button>
+          </div>
+
+          <form id="admin-product-form" onsubmit="handleSaveProduct(event)" class="space-y-4">
+            <input type="hidden" id="edit-product-id" value="" />
+
+            <!-- Product Name -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Product Title *</label>
+              <input
+                type="text"
+                id="prod-name"
+                required
+                placeholder="e.g., Royal Gold Chronograph Watch"
+                class="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-amber-500/30 focus:border-amber-400 text-sm text-white placeholder-zinc-500 outline-none transition"
+              />
+            </div>
+
+            <!-- Category Selector + Custom Category Option -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Select Category *</label>
+              <select
+                id="prod-category"
+                onchange="toggleCustomCategoryInput(this.value)"
+                class="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-amber-500/30 focus:border-amber-400 text-sm font-medium text-white outline-none transition"
+              >
+                <option value="Watches">Watches</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Perfumes">Perfumes</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Home Decor">Home Decor</option>
+                <option value="__custom__">+ Add Custom Category...</option>
+              </select>
+              <input
+                type="text"
+                id="prod-custom-category"
+                placeholder="Enter new category name..."
+                class="hidden mt-2 w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-amber-400 text-sm text-white outline-none transition"
+              />
+            </div>
+
+            <!-- Photo Upload (Device File Picker + Image URL option + Live Preview) -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Product Photo *</label>
+              <div class="border-2 border-dashed border-amber-500/35 hover:border-amber-400 rounded-2xl p-4 text-center transition bg-[#09090B]">
+                <div id="photo-preview-wrapper" class="hidden mb-3 relative w-full h-40 rounded-xl overflow-hidden bg-black border border-amber-500/30">
+                  <img id="photo-preview-img" src="" alt="Preview" class="w-full h-full object-cover" />
+                  <button type="button" onclick="clearPhotoSelection()" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/80 text-white text-xs flex items-center justify-center hover:bg-rose-600 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+
+                <label for="prod-photo-file" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl gold-gradient-bg text-black text-xs font-extrabold shadow-sm transition">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <span>Upload Photo from Device</span>
+                </label>
+                <input type="file" id="prod-photo-file" accept="image/*" onchange="handleImageFileUpload(event)" class="hidden" />
+                <p class="text-[11px] text-zinc-500 mt-2">or paste an image URL below:</p>
+                <input
+                  type="url"
+                  id="prod-photo-url"
+                  oninput="handleImageUrlInput(this.value)"
+                  placeholder="https://example.com/product-photo.jpg"
+                  class="mt-1.5 w-full px-3 py-2 rounded-xl bg-[#121215] border border-amber-500/25 text-xs text-white placeholder-zinc-500 outline-none focus:border-amber-400"
+                />
+              </div>
+            </div>
+
+            <!-- Price & Discount (%) Row -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Original Price (Rs.) *</label>
+                <input
+                  type="number"
+                  id="prod-price"
+                  min="1"
+                  required
+                  oninput="updateCalculatedFinalPrice()"
+                  placeholder="e.g., 6500"
+                  class="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-amber-500/30 focus:border-amber-400 text-sm text-white outline-none transition"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Discount (%)</label>
+                <input
+                  type="number"
+                  id="prod-discount"
+                  min="0"
+                  max="95"
+                  value="0"
+                  oninput="updateCalculatedFinalPrice()"
+                  placeholder="e.g., 20"
+                  class="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-amber-500/30 focus:border-amber-400 text-sm text-white outline-none transition"
+                />
+              </div>
+            </div>
+
+            <!-- Live Final Price Preview Pill -->
+            <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-between">
+              <span class="text-xs font-semibold text-amber-200">Customer Selling Price:</span>
+              <div class="text-right">
+                <span id="live-final-price" class="font-display font-extrabold text-lg text-amber-400">Rs. 0</span>
+                <span id="live-discount-tag" class="hidden ml-1.5 text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-black">0% OFF</span>
+              </div>
+            </div>
+
+            <!-- Product Description -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Product Description *</label>
+              <textarea
+                id="prod-description"
+                rows="3"
+                required
+                placeholder="Write key features, material, battery life, sizes, or warranty details..."
+                class="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-amber-500/30 focus:border-amber-400 text-sm text-white placeholder-zinc-500 outline-none transition resize-none"
+              ></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              id="admin-submit-btn"
+              class="w-full py-3.5 rounded-xl gold-gradient-bg text-black font-extrabold text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <i class="fa-solid fa-plus-circle"></i>
+              <span>Publish Product to Store</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- INVENTORY LIST -->
+        <div class="lg:col-span-7 bg-[#121215] rounded-3xl border border-amber-500/25 shadow-xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 class="font-display text-xl font-extrabold text-white">Store Catalog Inventory</h2>
+              <p class="text-xs text-zinc-400">Edit or delete any product live on your storefront</p>
+            </div>
+            <button onclick="resetDemoCatalog()" class="px-3.5 py-2 rounded-xl bg-[#18181B] hover:bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold transition cursor-pointer">
+              <i class="fa-solid fa-rotate-left mr-1"></i> Reset Demo Products
+            </button>
+          </div>
+
+          <div id="admin-inventory-list" class="space-y-3 max-h-[680px] overflow-y-auto pr-1">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADD TO CART CUSTOMER DETAILS MODAL (Name, Phone Number, Address)      -->
+  <!-- ===================================================================== -->
+  <div id="add-to-cart-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#121215] rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-amber-500/40 animate-fade-in relative gold-glow">
+      <button onclick="closeAddToCartModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#18181B] hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Selected Product Mini Summary -->
+      <div class="flex items-center gap-4 pb-4 mb-5 border-b border-amber-500/20 pr-8">
+        <img id="atc-prod-img" src="" alt="Product" class="w-16 h-16 rounded-2xl object-cover border border-amber-500/30 bg-black shrink-0" />
+        <div class="min-w-0">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Add to Cart & Active Order</span>
+          <h3 id="atc-prod-name" class="font-display font-extrabold text-base sm:text-lg text-white truncate">Product Name</h3>
+          <p id="atc-prod-price" class="text-sm font-extrabold text-amber-400 mt-0.5">Rs. 0</p>
+        </div>
+      </div>
+
+      <form onsubmit="handleConfirmAddToCart(event)" class="space-y-4">
+        <input type="hidden" id="atc-product-id" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Your Full Name *</label>
+            <input
+              type="text"
+              id="atc-cust-name"
+              required
+              placeholder="e.g., Bilal Ahmed"
+              class="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-amber-500/30 focus:border-amber-400 text-sm text-white placeholder-zinc-500 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Phone Number *</label>
+            <input
+              type="tel"
+              id="atc-cust-phone"
+              required
+              placeholder="0300-1234567"
+              class="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-amber-500/30 focus:border-amber-400 text-sm text-white placeholder-zinc-500 outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Full Delivery Address *</label>
+          <textarea
+            id="atc-cust-address"
+            rows="2"
+            required
+            placeholder="House #, Street, Sector / Area, City..."
+            class="w-full px-4 py-2.5 rounded-xl bg-[#09090B] border border-amber-500/30 focus:border-amber-400 text-sm text-white placeholder-zinc-500 outline-none resize-none"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#09090B] border border-amber-500/25">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400 block">Quantity</span>
+            <span id="atc-total-preview" class="font-display font-extrabold text-base text-amber-400">Total: Rs. 0</span>
+          </div>
+          <div class="inline-flex items-center bg-[#18181B] border border-amber-500/30 rounded-xl">
+            <button type="button" onclick="adjustAtcQty(-1)" class="w-9 h-9 text-sm font-extrabold text-amber-300 hover:bg-amber-500/20 rounded-l-xl cursor-pointer">-</button>
+            <input type="number" id="atc-qty" value="1" min="1" max="50" oninput="updateAtcTotalPreview()" class="w-12 text-center bg-transparent text-sm font-extrabold text-white outline-none" />
+            <button type="button" onclick="adjustAtcQty(1)" class="w-9 h-9 text-sm font-extrabold text-amber-300 hover:bg-amber-500/20 rounded-r-xl cursor-pointer">+</button>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl gold-gradient-bg text-black font-extrabold text-sm shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-cart-plus"></i>
+          <span>Add to Cart & Submit Details</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN LOGIN MODAL (Username: Hamza | Password: Hamza123@)             -->
+  <!-- ===================================================================== -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#121215] rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-amber-500/40 animate-fade-in relative gold-glow">
+      <button onclick="closeAdminLoginModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#18181B] hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 flex items-center justify-center transition cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3.5 mb-5">
+        <img
+          src="937150742_122101013127568702_8798561428577319241_n.jpg"
+          onerror="this.src='https://placehold.co/120x120/09090B/D4AF37?text=MH'"
+          alt="Logo"
+          class="w-14 h-14 rounded-full object-cover border-2 border-amber-400 bg-black"
+        />
+        <div>
+          <h3 class="font-display text-xl font-extrabold text-white">Admin Panel Login</h3>
+          <p class="text-xs text-amber-400 font-semibold">Muhammad Hamza E-Commerce</p>
+        </div>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Username</label>
+          <div class="relative">
+            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-400/70 text-sm"></i>
+            <input
+              type="text"
+              id="admin-username-input"
+              required
+              autocomplete="username"
+              placeholder="Enter admin username"
+              class="w-full pl-10 pr-4 py-3 rounded-xl bg-[#09090B] border border-amber-500/30 focus:border-amber-400 text-sm text-white placeholder-zinc-500 outline-none transition"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Password</label>
+          <div class="relative">
+            <i class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-400/70 text-sm"></i>
+            <input
+              type="password"
+              id="admin-password-input"
+              required
+              autocomplete="current-password"
+              placeholder="Enter admin password"
+              class="w-full pl-10 pr-11 py-3 rounded-xl bg-[#09090B] border border-amber-500/30 focus:border-amber-400 text-sm text-white placeholder-zinc-500 outline-none transition"
+            />
+            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-amber-300 cursor-pointer">
+              <i id="password-eye-icon" class="fa-solid fa-eye text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-login-error" class="hidden p-3 rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-300 text-xs font-semibold flex items-center gap-2">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span>Invalid username or password. Please try again.</span>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl gold-gradient-bg text-black font-extrabold text-sm shadow-lg transition cursor-pointer">
+          Unlock Admin Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PRODUCT QUICK VIEW MODAL                                              -->
+  <!-- ===================================================================== -->
+  <div id="quick-view-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#121215] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-amber-500/35 animate-fade-in relative grid md:grid-cols-2">
+      <button onclick="closeQuickViewModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/80 hover:bg-amber-500 text-amber-300 hover:text-black border border-amber-500/30 shadow flex items-center justify-center transition cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="bg-black relative h-72 md:h-full">
+        <img id="qv-image" src="" alt="Product" class="w-full h-full object-cover" />
+        <span id="qv-discount-badge" class="hidden absolute top-4 left-4 px-3 py-1 rounded-full gold-gradient-bg text-black text-xs font-extrabold shadow">
+          -20% OFF
+        </span>
+      </div>
+
+      <div class="p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <span id="qv-category" class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">Category</span>
+          <h3 id="qv-title" class="font-display text-2xl font-extrabold text-white leading-snug">Product Name</h3>
+
+          <div class="flex items-baseline gap-2.5 mt-3">
+            <span id="qv-final-price" class="font-display text-2xl font-extrabold text-amber-400">Rs. 0</span>
+            <span id="qv-original-price" class="text-sm text-zinc-500 line-through">Rs. 0</span>
+          </div>
+
+          <p id="qv-description" class="text-sm text-zinc-300 leading-relaxed mt-4">
+            Product description goes here.
+          </p>
+        </div>
+
+        <div class="pt-6 mt-6 border-t border-amber-500/20 flex items-center gap-3">
+          <button id="qv-add-btn" class="flex-1 py-3.5 px-5 rounded-xl gold-gradient-bg text-black font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-cart-plus"></i>
+            <span>Add to Cart</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SHOPPING CART SLIDE-OVER DRAWER                                       -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#121215] border-l border-amber-500/30 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-amber-500/25 flex items-center justify-between bg-[#09090B]">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-bag-shopping text-amber-400 text-lg"></i>
+        <h3 class="font-display font-extrabold text-lg text-white">Your Shopping Bag</h3>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-full bg-[#18181B] hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Cart Summary -->
+    <div id="cart-footer" class="p-5 border-t border-amber-500/25 bg-[#09090B] space-y-3">
+      <div class="flex justify-between text-sm text-zinc-400">
+        <span>Total Discount Savings</span>
+        <span id="cart-savings" class="font-bold text-emerald-400">- Rs. 0</span>
+      </div>
+      <div class="flex justify-between text-base font-extrabold text-white">
+        <span>Total Bag Value</span>
+        <span id="cart-total" class="font-display text-xl text-amber-400">Rs. 0</span>
+      </div>
+      <p class="text-[11px] text-emerald-400 flex items-center gap-1.5">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Your items & delivery details are already active with our team!</span>
+      </p>
+      <button onclick="toggleCartDrawer(false)" class="w-full py-3 rounded-xl gold-gradient-bg text-black font-extrabold text-sm shadow-lg transition cursor-pointer">
+        Continue Shopping
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOMER ORDER HISTORY & LIVE STATUS MODAL                            -->
+  <!-- ===================================================================== -->
+  <div id="track-orders-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#121215] rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-amber-500/35 animate-fade-in relative">
+      <button onclick="closeTrackOrderModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#18181B] hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="font-display text-xl font-extrabold text-white mb-1">Your Active Orders</h3>
+      <p class="text-xs text-zinc-400 mb-4">Live confirmation status from Muhammad Hamza E-Commerce</p>
+      <div id="customer-orders-list" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT (State, LocalStorage, Storefront & Admin)      -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. DEFAULT STARTER CATALOG (Luxury Black & Gold Theme Products)
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'prod-1',
+        name: 'Royal Sovereign Gold Chronograph',
+        category: 'Watches',
+        price: 12500,
+        discount: 24,
+        image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80',
+        description: '24K gold-plated stainless steel bezel, sapphire scratch-resistant crystal, luminous hands, and precision Japanese quartz movement.'
+      },
+      {
+        id: 'prod-2',
+        name: 'Oud Royale Noir Eau De Parfum',
+        category: 'Perfumes',
+        price: 6800,
+        discount: 20,
+        image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80',
+        description: 'Rich Arabian agarwood blended with warm amber, saffron, and smoky vanilla. 12+ hours long-lasting luxury projection.'
+      },
+      {
+        id: 'prod-3',
+        name: 'Obsidian Pro ANC Wireless Earbuds',
+        category: 'Electronics',
+        price: 5800,
+        discount: 25,
+        image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80',
+        description: '45dB Active Noise Cancellation, gold-accented charging case, studio-grade bass drivers, and 36-hour battery endurance.'
+      },
+      {
+        id: 'prod-4',
+        name: 'Imperial Matte Black Aviators',
+        category: 'Accessories',
+        price: 3800,
+        discount: 18,
+        image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=80',
+        description: 'Polarized UV400 lenses framed in brushed gold titanium alloy. Delivered in a signature black & gold leather case.'
+      },
+      {
+        id: 'prod-5',
+        name: 'Noir Executive Leather Bomber',
+        category: 'Fashion',
+        price: 8900,
+        discount: 22,
+        image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80',
+        description: 'Tailored slim-fit silhouette crafted with supple matte faux-leather, gold-tone heavy zippers, and satin inner lining.'
+      },
+      {
+        id: 'prod-6',
+        name: 'Aurelia Minimalist Gold Desk Lamp',
+        category: 'Home Decor',
+        price: 4900,
+        discount: 15,
+        image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80',
+        description: 'Touch-dimmable warm ambient LED lighting with brushed brass finish—elevates executive desks and modern bedrooms.'
+      }
+    ];
+
+    // 2. STORAGE KEYS & STATE
+    const STORAGE_KEYS = {
+      PRODUCTS: 'mh_ecom_products_v2',
+      CART: 'mh_ecom_cart_v2',
+      ACTIVE_ORDERS: 'mh_ecom_active_orders_v2',
+      CUSTOMER_PROFILE: 'mh_ecom_customer_v2',
+      ADMIN_AUTH: 'mh_ecom_admin_auth_v2'
+    };
+
+    let products = [];
+    let cart = [];
+    let activeOrders = []; // Stores every Add-to-Cart submission with Name, Phone, Address & status ('Pending' | 'Confirmed' | 'Crossed')
+    let customerProfile = { name: '', phone: '', address: '' };
+    let selectedCategory = 'All';
+    let searchQuery = '';
+    let sortBy = 'featured';
+    let onlyDiscounted = false;
+    let uploadedPhotoDataUrl = '';
+    let orderStatusFilter = 'All';
+
+    // 3. INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStateFromStorage();
+      renderStorefront();
+      updateCartBadge();
+      updateOrderCounts();
+    });
+
+    function loadStateFromStorage() {
+      try {
+        const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        products = savedProducts ? JSON.parse(savedProducts) : [...DEFAULT_PRODUCTS];
+        if (!savedProducts) saveProductsToStorage();
+
+        const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+        cart = savedCart ? JSON.parse(savedCart) : [];
+
+        const savedActiveOrders = localStorage.getItem(STORAGE_KEYS.ACTIVE_ORDERS);
+        activeOrders = savedActiveOrders ? JSON.parse(savedActiveOrders) : [];
+
+        const savedProfile = localStorage.getItem(STORAGE_KEYS.CUSTOMER_PROFILE);
+        if (savedProfile) customerProfile = JSON.parse(savedProfile);
+      } catch (e) {
+        products = [...DEFAULT_PRODUCTS];
+        cart = [];
+        activeOrders = [];
+      }
+    }
+
+    function saveProductsToStorage() {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+    }
+
+    function saveCartToStorage() {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+    }
+
+    function saveActiveOrdersToStorage() {
+      localStorage.setItem(STORAGE_KEYS.ACTIVE_ORDERS, JSON.stringify(activeOrders));
+    }
+
+    function saveCustomerProfile() {
+      localStorage.setItem(STORAGE_KEYS.CUSTOMER_PROFILE, JSON.stringify(customerProfile));
+    }
+
+    // 4. HELPER UTILITIES
+    function calculateFinalPrice(price, discount) {
+      const p = Number(price) || 0;
+      const d = Math.min(Math.max(Number(discount) || 0, 0), 95);
+      return Math.round(p - (p * d) / 100);
+    }
+
+    function formatPKR(amount) {
+      return 'Rs. ' + Number(amount).toLocaleString('en-PK');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-950 text-rose-200 border border-rose-500/50'
+        : type === 'info'
+        ? 'bg-[#18181B] text-amber-200 border border-amber-500/40'
+        : 'bg-[#121215] text-amber-300 border border-amber-400/60 gold-glow';
+
+      const icon = type === 'error'
+        ? 'fa-circle-exclamation text-rose-400'
+        : type === 'info'
+        ? 'fa-circle-info text-amber-400'
+        : 'fa-circle-check text-amber-400';
+
+      toast.className = `${colors} px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2.5 animate-fade-in pointer-events-auto`;
+      toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 3000);
+    }
+
+    // =====================================================================
+    // 5. STOREFRONT RENDERING & FILTERING
+    // =====================================================================
+    function renderStorefront() {
+      renderCategoryPills();
+      renderProductGrid();
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      const categories = ['All', ...new Set(products.map(p => p.category))];
+
+      container.innerHTML = categories.map(cat => {
+        const isActive = selectedCategory === cat && !onlyDiscounted;
+        return `
+          <button
+            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
+              isActive
+                ? 'gold-gradient-bg text-black shadow-md shadow-amber-500/20'
+                : 'bg-[#121215] text-zinc-300 hover:text-amber-300 border border-amber-500/25'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      onlyDiscounted = false;
+      renderStorefront();
+    }
+
+    function filterByDiscounted() {
+      onlyDiscounted = true;
+      selectedCategory = 'All';
+      renderStorefront();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('search-input-desktop').value = val;
+      document.getElementById('search-input-mobile').value = val;
+      renderProductGrid();
+    }
+
+    function handleSort(val) {
+      sortBy = val;
+      renderProductGrid();
+    }
+
+    function resetFilters() {
+      selectedCategory = 'All';
+      searchQuery = '';
+      sortBy = 'featured';
+      onlyDiscounted = false;
+      document.getElementById('search-input-desktop').value = '';
+      document.getElementById('search-input-mobile').value = '';
+      document.getElementById('sort-select').value = 'featured';
+      renderStorefront();
+    }
+
+    function renderProductGrid() {
+      const grid = document.getElementById('product-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countEl = document.getElementById('visible-count');
+
+      let filtered = products.filter(p => {
+        const matchesCat = selectedCategory === 'All' || p.category === selectedCategory;
+        const matchesDiscount = !onlyDiscounted || (Number(p.discount) > 0);
+        const matchesSearch = !searchQuery ||
+          p.name.toLowerCase().includes(searchQuery) ||
+          p.category.toLowerCase().includes(searchQuery) ||
+          p.description.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesDiscount && matchesSearch;
+      });
+
+      if (sortBy === 'discount') {
+        filtered.sort((a, b) => (b.discount || 0) - (a.discount || 0));
+      } else if (sortBy === 'price-low') {
+        filtered.sort((a, b) => calculateFinalPrice(a.price, a.discount) - calculateFinalPrice(b.price, b.discount));
+      } else if (sortBy === 'price-high') {
+        filtered.sort((a, b) => calculateFinalPrice(b.price, b.discount) - calculateFinalPrice(a.price, a.discount));
+      }
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => {
+        const finalPrice = calculateFinalPrice(product.price, product.discount);
+        const hasDiscount = Number(product.discount) > 0;
+
+        return `
+          <article class="group bg-[#121215] rounded-3xl border border-amber-500/20 hover:border-amber-400/60 overflow-hidden shadow-lg hover:shadow-amber-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <!-- Product Image -->
+            <div class="relative aspect-[4/3] bg-black overflow-hidden cursor-pointer" onclick="openQuickView('${product.id}')">
+              <img
+                src="${product.image}"
+                onerror="this.src='https://placehold.co/600x450/121215/D4AF37?text=Product+Photo'"
+                alt="${product.name}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              ${hasDiscount ? `
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full gold-gradient-bg text-black text-[11px] font-extrabold tracking-wide shadow">
+                  -${product.discount}% OFF
+                </span>
+              ` : ''}
+              <button
+                type="button"
+                onclick="event.stopPropagation(); openQuickView('${product.id}')"
+                class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/85 hover:bg-amber-400 text-amber-300 hover:text-black border border-amber-500/30 shadow flex items-center justify-center opacity-0 group-hover:opacity-100 transition cursor-pointer"
+                title="Quick View"
+              >
+                <i class="fa-solid fa-eye text-xs"></i>
+              </button>
+            </div>
+
+            <!-- Product Body -->
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">${product.category}</span>
+                <h3 onclick="openQuickView('${product.id}')" class="font-display font-bold text-base text-white mt-1 cursor-pointer hover:text-amber-300 transition line-clamp-1">
+                  ${product.name}
+                </h3>
+                <p class="text-xs text-zinc-400 mt-1.5 line-clamp-2 leading-relaxed">
+                  ${product.description}
+                </p>
+              </div>
+
+              <div class="pt-4 mt-4 border-t border-amber-500/15 flex items-center justify-between gap-2">
+                <div>
+                  <span class="font-display font-extrabold text-lg text-amber-400 block leading-none">${formatPKR(finalPrice)}</span>
+                  ${hasDiscount ? `<span class="text-xs text-zinc-500 line-through">${formatPKR(product.price)}</span>` : ''}
+                </div>
+
+                <button
+                  onclick="openAddToCartModal('${product.id}')"
+                  class="px-4 py-2.5 rounded-xl gold-gradient-bg text-black text-xs font-extrabold transition active:scale-95 flex items-center gap-1.5 shadow-sm cursor-pointer"
+                >
+                  <i class="fa-solid fa-cart-plus"></i>
+                  <span>Add to Cart</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =====================================================================
+    // 6. QUICK VIEW MODAL
+    // =====================================================================
+    function openQuickView(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const finalPrice = calculateFinalPrice(product.price, product.discount);
+      const hasDiscount = Number(product.discount) > 0;
+
+      document.getElementById('qv-image').src = product.image;
+      document.getElementById('qv-category').textContent = product.category;
+      document.getElementById('qv-title').textContent = product.name;
+      document.getElementById('qv-final-price').textContent = formatPKR(finalPrice);
+      document.getElementById('qv-description').textContent = product.description;
+
+      const origEl = document.getElementById('qv-original-price');
+      const badgeEl = document.getElementById('qv-discount-badge');
+
+      if (hasDiscount) {
+        origEl.textContent = formatPKR(product.price);
+        origEl.classList.remove('hidden');
+        badgeEl.textContent = `-${product.discount}% OFF`;
+        badgeEl.classList.remove('hidden');
+      } else {
+        origEl.classList.add('hidden');
+        badgeEl.classList.add('hidden');
+      }
+
+      document.getElementById('qv-add-btn').onclick = () => {
+        closeQuickViewModal();
+        openAddToCartModal(product.id);
+      };
+
+      document.getElementById('quick-view-modal').classList.remove('hidden');
+    }
+
+    function closeQuickViewModal() {
+      document.getElementById('quick-view-modal').classList.add('hidden');
+    }
+
+    // =====================================================================
+    // 7. ADD TO CART WITH CUSTOMER NAME, PHONE & ADDRESS CAPTURE
+    // =====================================================================
+    function openAddToCartModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const finalPrice = calculateFinalPrice(product.price, product.discount);
+
+      document.getElementById('atc-product-id').value = product.id;
+      document.getElementById('atc-prod-img').src = product.image;
+      document.getElementById('atc-prod-name').textContent = product.name;
+      document.getElementById('atc-prod-price').textContent = formatPKR(finalPrice);
+      document.getElementById('atc-qty').value = 1;
+
+      // Prefill saved customer details if available so repeat adds are fast
+      document.getElementById('atc-cust-name').value = customerProfile.name || '';
+      document.getElementById('atc-cust-phone').value = customerProfile.phone || '';
+      document.getElementById('atc-cust-address').value = customerProfile.address || '';
+
+      updateAtcTotalPreview();
+      document.getElementById('add-to-cart-modal').classList.remove('hidden');
+    }
+
+    function closeAddToCartModal() {
+      document.getElementById('add-to-cart-modal').classList.add('hidden');
+    }
+
+    function adjustAtcQty(delta) {
+      const input = document.getElementById('atc-qty');
+      const next = Math.min(Math.max((Number(input.value) || 1) + delta, 1), 50);
+      input.value = next;
+      updateAtcTotalPreview();
+    }
+
+    function updateAtcTotalPreview() {
+      const productId = document.getElementById('atc-product-id').value;
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const qty = Math.max(Number(document.getElementById('atc-qty').value) || 1, 1);
+      const unitPrice = calculateFinalPrice(product.price, product.discount);
+      document.getElementById('atc-total-preview').textContent = 'Total: ' + formatPKR(unitPrice * qty);
+    }
+
+    function handleConfirmAddToCart(e) {
+      e.preventDefault();
+      const productId = document.getElementById('atc-product-id').value;
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const custName = document.getElementById('atc-cust-name').value.trim();
+      const custPhone = document.getElementById('atc-cust-phone').value.trim();
+      const custAddress = document.getElementById('atc-cust-address').value.trim();
+      const qty = Math.max(Number(document.getElementById('atc-qty').value) || 1, 1);
+
+      // Save customer details for convenience
+      customerProfile = { name: custName, phone: custPhone, address: custAddress };
+      saveCustomerProfile();
+
+      // 1. Add to customer's shopping cart bag
+      const existingCartItem = cart.find(item => item.productId === productId);
+      if (existingCartItem) {
+        existingCartItem.qty += qty;
+      } else {
+        cart.push({ productId, qty });
+      }
+      saveCartToStorage();
+      updateCartBadge();
+
+      // 2. Immediately record into Active Orders / Active Products for Admin Panel (Confirm / Cross)
+      const unitPrice = calculateFinalPrice(product.price, product.discount);
+      const newActiveSubmission = {
+        id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
+        productId: product.id,
+        productName: product.name,
+        productImage: product.image,
+        category: product.category,
+        qty,
+        unitPrice,
+        totalPrice: unitPrice * qty,
+        customerName: custName,
+        phone: custPhone,
+        address: custAddress,
+        status: 'Pending', // 'Pending' | 'Confirmed' | 'Crossed'
+        createdAt: new Date().toLocaleString()
+      };
+
+      activeOrders.unshift(newActiveSubmission);
+      saveActiveOrdersToStorage();
+      updateOrderCounts();
+
+      closeAddToCartModal();
+      showToast(`Added "${product.name}" & sent details for confirmation!`);
+    }
+
+    // =====================================================================
+    // 8. SHOPPING CART DRAWER & CUSTOMER ORDER TRACKING
+    // =====================================================================
+    function updateCartQty(productId, delta) {
+      const item = cart.find(i => i.productId === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.productId !== productId);
+      }
+
+      saveCartToStorage();
+      updateCartBadge();
+      renderCartDrawer();
+    }
+
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-drawer-backdrop');
+
+      if (open) {
+        renderCartDrawer();
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <div class="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto text-2xl mb-3">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <h4 class="font-bold text-white">Your shopping bag is empty</h4>
+            <p class="text-xs text-zinc-400 mt-1">Click "Add to Cart" on any luxury product to begin.</p>
+          </div>
+        `;
+        footer.classList.add('hidden');
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      let totalPayable = 0;
+      let totalSavings = 0;
+
+      container.innerHTML = cart.map(item => {
+        const product = products.find(p => p.id === item.productId);
+        if (!product) return '';
+
+        const finalPrice = calculateFinalPrice(product.price, product.discount);
+        const itemTotal = finalPrice * item.qty;
+        const itemSavings = (product.price - finalPrice) * item.qty;
+
+        totalPayable += itemTotal;
+        totalSavings += itemSavings;
+
+        return `
+          <div class="flex gap-3.5 p-3 rounded-2xl bg-[#09090B] border border-amber-500/20">
+            <img src="${product.image}" onerror="this.src='https://placehold.co/100x100/121215/D4AF37?text=Item'" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-black border border-amber-500/20" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-bold text-sm text-white truncate">${product.name}</h4>
+              <p class="text-xs text-amber-400 font-bold mt-0.5">${formatPKR(finalPrice)} <span class="text-zinc-500 font-normal">each</span></p>
+
+              <div class="flex items-center justify-between mt-3">
+                <div class="inline-flex items-center bg-[#18181B] border border-amber-500/25 rounded-lg">
+                  <button onclick="updateCartQty('${product.id}', -1)" class="w-7 h-7 text-xs font-extrabold text-amber-300 hover:bg-amber-500/20 cursor-pointer">-</button>
+                  <span class="px-2.5 text-xs font-extrabold text-white">${item.qty}</span>
+                  <button onclick="updateCartQty('${product.id}', 1)" class="w-7 h-7 text-xs font-extrabold text-amber-300 hover:bg-amber-500/20 cursor-pointer">+</button>
+                </div>
+                <span class="font-extrabold text-sm text-amber-400">${formatPKR(itemTotal)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-savings').textContent = '- ' + formatPKR(totalSavings);
+      document.getElementById('cart-total').textContent = formatPKR(totalPayable);
+    }
+
+    function updateOrderCounts() {
+      document.getElementById('nav-order-count').textContent = activeOrders.length;
+    }
+
+    function openTrackOrderModal() {
+      const list = document.getElementById('customer-orders-list');
+      if (activeOrders.length === 0) {
+        list.innerHTML = `<p class="text-sm text-zinc-400 text-center py-8">No active orders submitted yet. Click "Add to Cart" on any product to place an order!</p>`;
+      } else {
+        list.innerHTML = activeOrders.map(o => {
+          const badgeClass = o.status === 'Confirmed'
+            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+            : o.status === 'Crossed'
+            ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+            : 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+          const badgeLabel = o.status === 'Confirmed'
+            ? '✓ Confirmed by Admin'
+            : o.status === 'Crossed'
+            ? '✕ Cancelled / Crossed'
+            : '⏳ Pending Verification';
+
+          return `
+            <div class="p-4 rounded-2xl bg-[#09090B] border border-amber-500/25 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-xs text-amber-400">${o.id}</span>
+                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${badgeClass}">${badgeLabel}</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <img src="${o.productImage}" onerror="this.src='https://placehold.co/80x80/121215/D4AF37?text=Item'" class="w-12 h-12 rounded-xl object-cover border border-amber-500/20" />
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-bold text-white truncate">${o.productName} <span class="text-amber-400">(x${o.qty})</span></p>
+                  <p class="text-xs text-zinc-400 truncate">${o.customerName} • ${o.phone}</p>
+                  <p class="text-[11px] text-zinc-500 truncate">${o.address}</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-zinc-400 pt-1 border-t border-amber-500/10">
+                <span>${o.createdAt}</span>
+                <span class="font-extrabold text-amber-400">${formatPKR(o.totalPrice)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('track-orders-modal').classList.remove('hidden');
+    }
+
+    function closeTrackOrderModal() {
+      document.getElementById('track-orders-modal').classList.add('hidden');
+    }
+
+    // =====================================================================
+    // 9. ADMIN AUTHENTICATION (Username: Hamza | Password: Hamza123@)
+    // =====================================================================
+    function openAdminLoginModal() {
+      const isAlreadyAuth = sessionStorage.getItem(STORAGE_KEYS.ADMIN_AUTH) === 'true';
+      if (isAlreadyAuth) {
+        enterAdminDashboard();
+        return;
+      }
+      document.getElementById('admin-login-error').classList.add('hidden');
+      document.getElementById('admin-username-input').value = '';
+      document.getElementById('admin-password-input').value = '';
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-username-input').focus(), 100);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('admin-password-input');
+      const icon = document.getElementById('password-eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('admin-username-input').value.trim();
+      const password = document.getElementById('admin-password-input').value;
+
+      if (username === 'Hamza' && password === 'Hamza123@') {
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, 'true');
+        closeAdminLoginModal();
+        enterAdminDashboard();
+        showToast('Welcome back, Hamza! Admin Panel unlocked.');
+      } else {
+        document.getElementById('admin-login-error').classList.remove('hidden');
+      }
+    }
+
+    function enterAdminDashboard() {
+      document.getElementById('storefront-view').classList.add('hidden');
+      const adminView = document.getElementById('admin-dashboard-view');
+      adminView.classList.remove('hidden');
+      adminView.classList.add('flex');
+      renderAdminDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitAdminToStore() {
+      document.getElementById('admin-dashboard-view').classList.add('hidden');
+      document.getElementById('admin-dashboard-view').classList.remove('flex');
+      document.getElementById('storefront-view').classList.remove('hidden');
+      renderStorefront();
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
+      exitAdminToStore();
+      showToast('Logged out of Admin Panel', 'info');
+    }
+
+    // =====================================================================
+    // 10. ADMIN TABS, ACTIVE ORDERS (CONFIRM ✓ / CROSS ✕) & PRODUCT CRUD
+    // =====================================================================
+    function switchAdminTab(tabName) {
+      const ordersTab = document.getElementById('admin-tab-orders');
+      const productsTab = document.getElementById('admin-tab-products');
+      const btnOrders = document.getElementById('tab-btn-orders');
+      const btnProducts = document.getElementById('tab-btn-products');
+
+      if (tabName === 'orders') {
+        ordersTab.classList.remove('hidden');
+        productsTab.classList.add('hidden');
+        btnOrders.className = 'px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer gold-gradient-bg text-black shadow-md';
+        btnProducts.className = 'px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer bg-[#121215] text-zinc-300 hover:text-amber-300 border border-amber-500/25';
+      } else {
+        ordersTab.classList.add('hidden');
+        productsTab.classList.remove('hidden');
+        btnProducts.className = 'px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer gold-gradient-bg text-black shadow-md';
+        btnOrders.className = 'px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer bg-[#121215] text-zinc-300 hover:text-amber-300 border border-amber-500/25';
+      }
+    }
+
+    function setOrderFilter(status) {
+      orderStatusFilter = status;
+      ['All', 'Pending', 'Confirmed', 'Crossed'].forEach(st => {
+        const btn = document.getElementById('filter-ord-' + st);
+        if (btn) {
+          btn.className = st === status
+            ? 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold gold-gradient-bg text-black cursor-pointer'
+            : 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#18181B] text-zinc-300 border border-amber-500/20 hover:border-amber-400 cursor-pointer';
+        }
+      });
+      renderAdminActiveOrders();
+    }
+
+    function updateActiveOrderStatus(orderId, newStatus) {
+      const idx = activeOrders.findIndex(o => o.id === orderId);
+      if (idx === -1) return;
+
+      activeOrders[idx].status = newStatus;
+      saveActiveOrdersToStorage();
+      renderAdminDashboard();
+
+      if (newStatus === 'Confirmed') {
+        showToast(`Order ${orderId} CONFIRMED (✓)!`);
+      } else if (newStatus === 'Crossed') {
+        showToast(`Order ${orderId} CROSSED / CANCELLED (✕)!`, 'error');
+      }
+    }
+
+    function deleteActiveOrderRecord(orderId) {
+      activeOrders = activeOrders.filter(o => o.id !== orderId);
+      saveActiveOrdersToStorage();
+      updateOrderCounts();
+      renderAdminDashboard();
+      showToast('Record removed from list', 'info');
+    }
+
+    function renderAdminDashboard() {
+      const pendingCount = activeOrders.filter(o => o.status === 'Pending').length;
+      const confirmedCount = activeOrders.filter(o => o.status === 'Confirmed').length;
+      const crossedCount = activeOrders.filter(o => o.status === 'Crossed').length;
+
+      document.getElementById('stat-active-total').textContent = activeOrders.length;
+      document.getElementById('stat-active-pending').textContent = pendingCount;
+      document.getElementById('stat-active-confirmed').textContent = confirmedCount;
+      document.getElementById('stat-active-crossed').textContent = crossedCount;
+
+      document.getElementById('tab-badge-pending').textContent = pendingCount;
+      document.getElementById('tab-badge-products').textContent = products.length;
+
+      renderAdminActiveOrders();
+      renderAdminInventory();
+    }
+
+    function renderAdminActiveOrders() {
+      const container = document.getElementById('admin-active-orders-list');
+      const filtered = activeOrders.filter(o => orderStatusFilter === 'All' || o.status === orderStatusFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 bg-[#09090B] rounded-2xl border border-amber-500/20">
+            <i class="fa-solid fa-inbox text-3xl text-amber-400/50 mb-3"></i>
+            <p class="text-sm font-bold text-white">No ${orderStatusFilter === 'All' ? '' : orderStatusFilter} active submissions found</p>
+            <p class="text-xs text-zinc-400 mt-1">When customers click "Add to Cart" and enter their Name, Phone & Address, they will appear right here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(order => {
+        const isConfirmed = order.status === 'Confirmed';
+        const isCrossed = order.status === 'Crossed';
+
+        const statusBadge = isConfirmed
+          ? `<span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-extrabold">✓ CONFIRMED</span>`
+          : isCrossed
+          ? `<span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-extrabold">✕ CROSSED / CANCELLED</span>`
+          : `<span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-extrabold">⏳ PENDING</span>`;
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#09090B] border ${isConfirmed ? 'border-emerald-500/40' : isCrossed ? 'border-rose-500/40' : 'border-amber-500/30'} flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition">
+            <!-- Left: Product + Customer Info -->
+            <div class="flex items-start gap-4 min-w-0 flex-1">
+              <img src="${order.productImage}" onerror="this.src='https://placehold.co/100x100/121215/D4AF37?text=Item'" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-amber-500/30 shrink-0 bg-black" />
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-extrabold text-amber-400">${order.id}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-[#18181B] text-zinc-300 border border-amber-500/20">${order.category}</span>
+                  ${statusBadge}
+                </div>
+
+                <h4 class="font-display font-extrabold text-base text-white">
+                  ${order.productName} <span class="text-amber-400">× ${order.qty}</span>
+                  <span class="ml-2 text-sm font-extrabold text-emerald-400">(${formatPKR(order.totalPrice)})</span>
+                </h4>
+
+                <!-- Customer Name, Phone & Address Box -->
+                <div class="grid sm:grid-cols-3 gap-2 pt-1.5 text-xs bg-[#121215] p-3 rounded-xl border border-amber-500/15">
+                  <div>
+                    <span class="text-zinc-500 block text-[10px] uppercase font-bold">Customer Name</span>
+                    <span class="text-white font-bold"><i class="fa-solid fa-user text-amber-400 mr-1"></i>${order.customerName}</span>
+                  </div>
+                  <div>
+                    <span class="text-zinc-500 block text-[10px] uppercase font-bold">Phone Number</span>
+                    <span class="text-amber-300 font-bold"><i class="fa-solid fa-phone text-amber-400 mr-1"></i>${order.phone}</span>
+                  </div>
+                  <div>
+                    <span class="text-zinc-500 block text-[10px] uppercase font-bold">Delivery Address</span>
+                    <span class="text-zinc-200 font-medium"><i class="fa-solid fa-location-dot text-amber-400 mr-1"></i>${order.address}</span>
+                  </div>
+                </div>
+
+                <p class="text-[11px] text-zinc-500">Submitted: ${order.createdAt}</p>
+              </div>
+            </div>
+
+            <!-- Right: Confirm (✓) & Cross (✕) Action Buttons -->
+            <div class="flex items-center gap-2.5 shrink-0 self-end lg:self-center">
+              <button
+                onclick="updateActiveOrderStatus('${order.id}', 'Confirmed')"
+                class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer ${
+                  isConfirmed
+                    ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30'
+                    : 'bg-emerald-950/70 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40'
+                }"
+                title="Confirm Order"
+              >
+                <i class="fa-solid fa-check"></i>
+                <span>Confirm</span>
+              </button>
+
+              <button
+                onclick="updateActiveOrderStatus('${order.id}', 'Crossed')"
+                class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer ${
+                  isCrossed
+                    ? 'bg-rose-600 text-white shadow-lg shadow-rose-600/30'
+                    : 'bg-rose-950/70 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/40'
+                }"
+                title="Cross / Cancel Order"
+              >
+                <i class="fa-solid fa-xmark"></i>
+                <span>Cross</span>
+              </button>
+
+              <button
+                onclick="deleteActiveOrderRecord('${order.id}')"
+                class="w-10 h-10 rounded-xl bg-[#18181B] hover:bg-zinc-800 text-zinc-400 hover:text-rose-400 border border-zinc-700 flex items-center justify-center transition cursor-pointer"
+                title="Remove Entry"
+              >
+                <i class="fa-solid fa-trash text-xs"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Product Form & Inventory Controls
+    function toggleCustomCategoryInput(val) {
+      const customInput = document.getElementById('prod-custom-category');
+      if (val === '__custom__') {
+        customInput.classList.remove('hidden');
+        customInput.required = true;
+        customInput.focus();
+      } else {
+        customInput.classList.add('hidden');
+        customInput.required = false;
+      }
+    }
+
+    function handleImageFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedPhotoDataUrl = e.target.result;
+        document.getElementById('prod-photo-url').value = '';
+        showPhotoPreview(uploadedPhotoDataUrl);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleImageUrlInput(url) {
+      if (url.trim()) {
+        uploadedPhotoDataUrl = '';
+        showPhotoPreview(url.trim());
+      } else if (!uploadedPhotoDataUrl) {
+        clearPhotoSelection();
+      }
+    }
+
+    function showPhotoPreview(src) {
+      const wrapper = document.getElementById('photo-preview-wrapper');
+      const img = document.getElementById('photo-preview-img');
+      img.src = src;
+      wrapper.classList.remove('hidden');
+    }
+
+    function clearPhotoSelection() {
+      uploadedPhotoDataUrl = '';
+      document.getElementById('prod-photo-file').value = '';
+      document.getElementById('prod-photo-url').value = '';
+      document.getElementById('photo-preview-wrapper').classList.add('hidden');
+    }
+
+    function updateCalculatedFinalPrice() {
+      const price = Number(document.getElementById('prod-price').value) || 0;
+      const discount = Number(document.getElementById('prod-discount').value) || 0;
+      const finalPrice = calculateFinalPrice(price, discount);
+
+      document.getElementById('live-final-price').textContent = formatPKR(finalPrice);
+      const tag = document.getElementById('live-discount-tag');
+      if (discount > 0 && price > 0) {
+        tag.textContent = `${discount}% OFF`;
+        tag.classList.remove('hidden');
+      } else {
+        tag.classList.add('hidden');
+      }
+    }
+
+    function handleSaveProduct(e) {
+      e.preventDefault();
+
+      const editId = document.getElementById('edit-product-id').value;
+      const name = document.getElementById('prod-name').value.trim();
+      const catSelect = document.getElementById('prod-category').value;
+      const customCat = document.getElementById('prod-custom-category').value.trim();
+      const category = catSelect === '__custom__' ? (customCat || 'Luxury') : catSelect;
+
+      const price = Number(document.getElementById('prod-price').value);
+      const discount = Math.min(Math.max(Number(document.getElementById('prod-discount').value) || 0, 0), 95);
+      const description = document.getElementById('prod-description').value.trim();
+
+      const urlInput = document.getElementById('prod-photo-url').value.trim();
+      const finalImage = uploadedPhotoDataUrl || urlInput || 'https://placehold.co/600x450/121215/D4AF37?text=' + encodeURIComponent(name);
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          products[idx] = { ...products[idx], name, category, price, discount, image: finalImage, description };
+          showToast(`Updated "${name}" successfully!`);
+        }
+      } else {
+        const newProduct = {
+          id: 'prod-' + Date.now(),
+          name,
+          category,
+          price,
+          discount,
+          image: finalImage,
+          description
+        };
+        products.unshift(newProduct);
+        showToast(`Published "${name}" to live store!`);
+      }
+
+      saveProductsToStorage();
+      resetAdminForm();
+      renderAdminDashboard();
+      renderStorefront();
+    }
+
+    function editProductInAdmin(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      document.getElementById('edit-product-id').value = product.id;
+      document.getElementById('prod-name').value = product.name;
+      document.getElementById('prod-price').value = product.price;
+      document.getElementById('prod-discount').value = product.discount || 0;
+      document.getElementById('prod-description').value = product.description;
+
+      const catSelect = document.getElementById('prod-category');
+      const optionExists = Array.from(catSelect.options).some(opt => opt.value === product.category);
+      if (optionExists) {
+        catSelect.value = product.category;
+        toggleCustomCategoryInput(product.category);
+      } else {
+        catSelect.value = '__custom__';
+        toggleCustomCategoryInput('__custom__');
+        document.getElementById('prod-custom-category').value = product.category;
+      }
+
+      if (product.image.startsWith('data:')) {
+        uploadedPhotoDataUrl = product.image;
+        document.getElementById('prod-photo-url').value = '';
+      } else {
+        uploadedPhotoDataUrl = '';
+        document.getElementById('prod-photo-url').value = product.image;
+      }
+      showPhotoPreview(product.image);
+      updateCalculatedFinalPrice();
+
+      document.getElementById('admin-form-title').textContent = 'Edit Product';
+      document.getElementById('admin-submit-btn').innerHTML = `<i class="fa-solid fa-floppy-disk"></i><span>Save Product Changes</span>`;
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteProductFromAdmin(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      products = products.filter(p => p.id !== productId);
+      cart = cart.filter(c => c.productId !== productId);
+
+      saveProductsToStorage();
+      saveCartToStorage();
+      updateCartBadge();
+      renderAdminDashboard();
+      renderStorefront();
+      showToast(`Deleted "${product.name}"`, 'info');
+    }
+
+    function resetAdminForm() {
+      document.getElementById('admin-product-form').reset();
+      document.getElementById('edit-product-id').value = '';
+      toggleCustomCategoryInput('Watches');
+      clearPhotoSelection();
+      updateCalculatedFinalPrice();
+
+      document.getElementById('admin-form-title').textContent = 'Add New Product';
+      document.getElementById('admin-submit-btn').innerHTML = `<i class="fa-solid fa-plus-circle"></i><span>Publish Product to Store</span>`;
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    function resetDemoCatalog() {
+      products = [...DEFAULT_PRODUCTS];
+      saveProductsToStorage();
+      renderAdminDashboard();
+      renderStorefront();
+      showToast('Demo products restored!', 'info');
+    }
+
+    function renderAdminInventory() {
+      const invContainer = document.getElementById('admin-inventory-list');
+      if (products.length === 0) {
+        invContainer.innerHTML = `<p class="text-sm text-zinc-400 text-center py-8">No products in inventory. Add your first product on the left!</p>`;
+        return;
+      }
+
+      invContainer.innerHTML = products.map(p => {
+        const finalPrice = calculateFinalPrice(p.price, p.discount);
+        return `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#09090B] hover:bg-[#18181B] border border-amber-500/20 transition">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <img src="${p.image}" onerror="this.src='https://placehold.co/100x100/121215/D4AF37?text=Img'" class="w-14 h-14 rounded-xl object-cover shrink-0 bg-black border border-amber-500/25" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${p.category}</span>
+                  ${Number(p.discount) > 0 ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full gold-gradient-bg text-black">-${p.discount}%</span>` : ''}
+                </div>
+                <h4 class="font-bold text-sm text-white truncate mt-1">${p.name}</h4>
+                <div class="flex items-center gap-2 text-xs mt-0.5">
+                  <span class="font-extrabold text-amber-400">${formatPKR(finalPrice)}</span>
+                  ${Number(p.discount) > 0 ? `<span class="text-zinc-500 line-through">${formatPKR(p.price)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                onclick="editProductInAdmin('${p.id}')"
+                class="px-3 py-2 rounded-xl bg-[#18181B] hover:bg-amber-500 text-amber-300 hover:text-black border border-amber-500/30 text-xs font-bold transition cursor-pointer"
+                title="Edit Product"
+              >
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button
+                onclick="deleteProductFromAdmin('${p.id}')"
+                class="px-3 py-2 rounded-xl bg-[#18181B] hover:bg-rose-600 text-rose-400 hover:text-white border border-rose-500/30 text-xs font-bold transition cursor-pointer"
+                title="Delete Product"
+              >
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
